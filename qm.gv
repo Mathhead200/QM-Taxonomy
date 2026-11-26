@@ -1,0 +1,32 @@
+digraph Operators {
+	compound=true;
+	layout=circo;
+	node [shape="box"];
+	"Densely Defined";
+	"Linear";
+	"Closed";
+	"Bounded";
+	"Defined Everwhere";
+
+	"Defined Everwhere" -> "Densely Defined";
+
+	"Linear" -> DEC [lhead="Closed Graph Theorem"];
+	subgraph {
+		label="Closed Graph Theorem";
+
+		DEC [shape="point"];
+		"Defined Everwhere" -> DEC [dir=none];
+		"Closed" -> DEC [dir=none];
+		DEC -> "Bounded";
+
+		DEB [shape="point"];
+		"Defined Everwhere" -> DEB [dir=none];
+		"Bounded" -> DEB [dir=none];
+		DEB -> "Closed";
+
+		BC [shape="point"];
+		"Bounded" -> BC [dir=none];
+		"Closed" -> BC [dir=none];
+		BC -> "Defined Everwhere";
+	}
+}

@@ -1,0 +1,135 @@
+direction: right # down
+
+classes {
+	generates: {
+		style.stroke-dash: 5
+	}
+}
+
+# Section 4.1
+DefinedEverywhere: "Defined Everywhere"
+
+
+#Section 4.6
+Linear: "Linear"
+
+
+# Section 4.8
+Bounded: "Bounded"
+
+
+# Chapter 5
+WellBehaved: "Well Behaved" {
+	Linear: "Linear"
+	DenselyDefined: "Densely Defined"
+	Closed: "Closed"
+}
+WellBehaved -> Linear
+WellBehaved -> DenselyDefined
+WellBehaved -> Closed
+
+
+# Section 5.7
+DenselyDefined: "Densely Defined"
+
+DefinedEverywhere -> DenselyDefined
+
+
+# Section 5.8
+RieszAdjoint: "Riesz Adjoint"
+RieszAdjoint -> Linear { class: generates }
+RieszAdjoint -> Closed { class: generates }
+
+
+# Section 5.10
+Closable: "Closable"
+
+
+# Section 5.12
+Closed: "Closed"
+
+
+# Section 5.15
+Continuous: "Continuous"
+
+
+# Section 5.16
+LipshitzContinuous: "Lipshitz Continuous"
+
+EquivalenceOfLipshitzContinuity: "" {
+	Continuous -- LipshitzContinuous
+}
+
+Linear -> EquivalenceOfLipshitzContinuity
+
+
+# Section 5.17
+EquivalenceOfContinuityAndBoundedness: "" {
+	Continuous -- Bounded
+}
+
+Linear -> EquivalenceOfContinuityAndBoundedness
+
+
+# Chapter 6
+LinearAndDefinedEverywhere: "" {
+	Linear: "Linear"
+	DefinedEverywhere: "Defined Everwhere"
+}
+LinearAndDefinedEverywhere -> Linear
+LinearAndDefinedEverywhere -> DefinedEverywhere
+
+ClosedGraphTheorem: "Closed Graph Theorem" {
+	Closed -- Bounded
+}
+LinearAndDefinedEverywhere -> ClosedGraphTheorem
+
+
+# Section 7.1
+Symmetric: "Symmetric"
+LinearlyExtensible: "Linearly Extensible"
+
+DenselyDefinedAndSymmetric: "" {
+	DenselyDefined: "Densely Defined"
+	Symmetric: "Symmetric"
+}
+DenselyDefinedAndSymmetric -> DenselyDefined
+DenselyDefinedAndSymmetric -> Symmetric
+
+DenselyDefinedAndLinearlyExtensible: "" {
+	DenselyDefined: "Densely Defined"
+	LinearlyExtensible: "Linearly Extensible"
+}
+DenselyDefinedAndLinearlyExtensible -> DenselyDefined
+DenselyDefinedAndLinearlyExtensible -> LinearlyExtensible
+
+DenselyDefinedAndSymmetric -> DenselyDefinedAndLinearlyExtensible
+LinearlyExtensible -> Linear { class: generates }
+
+
+# Section 7.2
+Hermitian: "Hermitian"
+Hermitian -> Linear
+Hermitian -> DenselyDefined
+
+
+# Section 7.3
+SelfAdjoint: "Self-Adjoint"
+
+
+# Section 7.5
+Projection: "Projection"
+
+
+# Section 7.6
+Orthogonal: "Orthogonal"
+Oblique: "Oblique"
+
+
+# Section 7.7
+Isometry: "Isometry"
+
+
+# Section 7.8
+Unitary: "Unitary"
+
