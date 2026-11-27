@@ -1,0 +1,208 @@
+direction: right # down
+
+classes {
+	generates: {
+		style.stroke-dash: 5
+	}
+	
+	theorem: {
+		style.border-radius: 10
+	}
+}
+
+# Section 4.1 -----------------------------------------------------------------
+DefinedEverywhere: "Defined Everywhere"
+
+
+#Section 4.6 ------------------------------------------------------------------
+Linear: "Linear"
+
+
+# Section 4.8 -----------------------------------------------------------------
+Bounded: "Bounded"
+
+
+# Chapter 5 -------------------------------------------------------------------
+WellBehaved: "Well Behaved" {
+	Linear: "Linear"
+	DenselyDefined: "Densely Defined"
+	Closable: "Closable"
+}
+WellBehaved -> LinearAndDenselyDefined
+WellBehaved -> LinearAndClosable
+WellBehaved -> DenselyDefinedAndClosable
+
+LinearAndDenselyDefined: "" {
+	Linear: "Linear"
+	DenselyDefined: "Densely Defined"
+}
+LinearAndDenselyDefined -> Linear
+LinearAndDenselyDefined -> DenselyDefined
+
+LinearAndClosable: "" {
+	Linear: "Linear"
+	Closable: "Closable"
+}
+LinearAndClosable -> Linear
+LinearAndClosable -> Closable
+
+DenselyDefinedAndClosable: "" {
+	DenselyDefined: "Densley Defined"
+	Closable: "Closable"
+}
+DenselyDefinedAndClosable -> DenselyDefined
+DenselyDefinedAndClosable -> Closable
+DenselyDefinedAndClosable -> DenselyDefinedAndClosed { class: generates }
+
+DenselyDefinedAndClosed: "" {
+	DenselyDefined: "Densley Defined"
+	Closed: "Closed"
+}
+DenselyDefinedAndClosed -> DenselyDefined
+DenselyDefinedAndClosed -> Closed
+
+
+# Section 5.7 -----------------------------------------------------------------
+DenselyDefined: "Densely Defined"
+DefinedEverywhere -> DenselyDefined
+
+
+# Section 5.8 -----------------------------------------------------------------
+RieszAdjoint: "Riesz Adjoint"
+DenselyDefined -> RieszAdjoint
+RieszAdjoint -> LinearAndClosed { class: generates }
+
+LinearAndClosed: "" {
+	Linear: "Linear"
+	Closed: "Closed"
+}
+LinearAndClosed -> Linear
+LinearAndClosed -> Closed
+
+
+# Section 5.10 ----------------------------------------------------------------
+Closable: "Closable"
+Closable -> Closed { class: generates }
+
+
+# Section 5.12 ----------------------------------------------------------------
+Closed: "Closed"
+Closed -> Closable
+
+
+# Section 5.15 ----------------------------------------------------------------
+Continuous: "Continuous"
+
+
+# Section 5.16 ----------------------------------------------------------------
+LipshitzContinuous: "Lipshitz Continuous"
+LipshitzContinuous -> Continuous
+EquivalenceOfLipshitzContinuity: "" {
+	class: theorem
+	Continuous -- LipshitzContinuous
+}
+Linear -> EquivalenceOfLipshitzContinuity
+
+
+# Section 5.17 ----------------------------------------------------------------
+EquivalenceOfContinuityAndBoundedness: "" {
+	class: theorem
+	Continuous -- Bounded
+}
+Linear -> EquivalenceOfContinuityAndBoundedness
+
+
+# Chapter 6 -------------------------------------------------------------------
+ClosedGraphTheorem: "Closed Graph Theorem" {
+	class: theorem
+	Closed -- Bounded
+}
+LinearAndDefinedEverywhere -> ClosedGraphTheorem
+
+LinearAndDefinedEverywhere: "" {
+	Linear: "Linear"
+	DefinedEverywhere: "Defined Everwhere"
+}
+LinearAndDefinedEverywhere -> Linear
+LinearAndDefinedEverywhere -> DefinedEverywhere
+
+
+# Section 7.1 -----------------------------------------------------------------
+Symmetric: "Symmetric"
+LinearlyExtensible: "Linearly Extensible"
+DenselyDefinedAndSymmetric -> DenselyDefinedAndLinearlyExtensible
+LinearlyExtensible -> Linear { class: generates }
+
+DenselyDefinedAndSymmetric: "" {
+	DenselyDefined: "Densely Defined"
+	Symmetric: "Symmetric"
+}
+DenselyDefinedAndSymmetric -> DenselyDefined
+DenselyDefinedAndSymmetric -> Symmetric
+
+DenselyDefinedAndLinearlyExtensible: "" {
+	DenselyDefined: "Densely Defined"
+	LinearlyExtensible: "Linearly Extensible"
+}
+DenselyDefinedAndLinearlyExtensible -> DenselyDefined
+DenselyDefinedAndLinearlyExtensible -> LinearlyExtensible
+
+
+# Section 7.2 -----------------------------------------------------------------
+Hermitian: "Hermitian" {
+	Linear: "Linear"
+	DenselyDefined: "Densely Defined"
+	Symmetric: "Symmetric"
+}
+Hermitian -> LinearAndDenselyDefined
+Hermitian -> LinearAndSymmetric
+Hermitian -> DenselyDefinedAndSymmetric
+
+LinearAndSymmetric: "" {
+	Linear: "Linear"
+	Symmetric: "Symmetric"
+}
+LinearAndSymmetric -> Linear
+LinearAndSymmetric -> Symmetric
+
+# Section 7.3 -----------------------------------------------------------------
+SelfAdjoint: "Self-Adjoint"
+SelfAdjoint -> Hermitian
+DefinedEverywhereAndSelfAdjoint -> EquivalenceOfHermitianAndSelfAdjoint
+
+EquivalenceOfHermitianAndSelfAdjoint: "" {
+	class: theorem
+	Hermitian -- SelfAdjoint
+}
+
+DefinedEverywhereAndSelfAdjoint: "" {
+	DefinedEverywhere: "Defined Everywhere"
+	SelfAdjoint: "Self Adjoint"
+}
+DefinedEverywhereAndSelfAdjoint -> DefinedEverywhere
+DefinedEverywhereAndSelfAdjoint -> SelfAdjoint
+
+# Section 7.5 -----------------------------------------------------------------
+Projection: "Projection"
+
+
+# Section 7.6 -----------------------------------------------------------------
+Orthogonal: "Orthogonal"
+Oblique: "Oblique"
+
+Orthogonal: "Orthogonal" {
+	Symmetric: "Projection"
+	SelfAdjoint: "Self Adjoint"
+}
+Orthogonal -> Projection
+Orthogonal -> SelfAdjoint
+
+
+# Section 7.7 -----------------------------------------------------------------
+Isometry: "Isometry"
+Isometry -> Bounded
+
+
+# Section 7.8 -----------------------------------------------------------------
+Unitary: "Unitary"
+

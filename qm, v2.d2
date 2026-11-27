@@ -1,0 +1,96 @@
+direction: down
+
+vars: {
+	d2-config: {
+		theme-overrides {
+			B1: "#0D47A1"  # Primary strokes/borders & dark headers
+			B2: "#0D47A1"  # Secondary accents
+			B3: "#F3E5F5"  # Outer container (subgraph) background
+			B4: "#E3E2FD"  # Default leaf node fill
+		}
+	}
+}
+
+classes {
+	theorem: {
+		style.fill: "#C8E6C9"
+		style.stroke: "#1B5E20"
+		style.stroke-dash: 2
+		style.border-radius: 24
+	}
+
+	adjoint {
+		style.stroke: "#D73072"
+		style.stroke-dash: 5
+	}
+
+	generate: {
+		style.stroke: "#0D47A1"
+		style.stroke-dash: 5
+	}
+
+	and: {
+		label: ""
+		shape: "circle"
+		width: 2
+		height: 2
+	}
+
+	hide {
+		style.opacity: 0
+	}
+}
+
+SA: "Self-Adjoint" {
+	Sym: "Symmetric"
+	WBC: "" {
+		Lin: "Linear"
+		DD: "Densely Defined"
+		Closed: "Closed"
+	}
+	"..."
+}
+SA -> SA: "Riesz Representation" { class: adjoint }
+SA.WBC -> Herm.WB
+
+Herm: "Hermitian" {
+	Sym: "Symmetric"
+	WB: "Well Behaved" {
+		Lin: "Linear"
+		DD: "Densely Defined" {
+			DE: "Defined Everywhere"
+		}
+		Closable: "Closable" {
+			Closed: "Closed"
+		}
+		Closable -> Closable.Closed: "Closure" { class: generate }
+	}
+	WB -> WB: "Riesz Representation" { class: adjoint }
+}
+Herm -> Herm.WB: "Riesz Representation" { class: adjoint }
+
+SymDD: "" {
+	Sym: "Symmetric"
+	DD: "Densely Defined"
+}
+SymDD -> Herm: "Riesz Representation" { class: adjoint }
+
+Herm.WB.Lin -> LCB
+LCB: "" {
+	class: theorem
+	Lip: "Lipshitz Continuous"
+	Cont: "Continuous"
+	B: "Bounded"
+	Lip <-> Cont <-> B
+}
+
+LinDE { class: and }
+Herm.WB.Lin -- LinDE
+Herm.WB.DD.DE -- LinDE
+LinDE -> CGT
+CGT: "Closed Graph Theorem" {
+	class: theorem
+	Closed: "Closed"
+	B: "Bounded"
+	Closed <-> B
+}
