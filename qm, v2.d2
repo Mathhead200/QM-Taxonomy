@@ -41,56 +41,85 @@ classes {
 	}
 }
 
-SA: "Self-Adjoint" {
-	Sym: "Symmetric"
-	WBC: "" {
-		Lin: "Linear"
+OP: "Orthogonal Projection" {
+	DDSymP: "" {
+		B: "Bounded"
 		DD: "Densely Defined"
-		Closed: "Closed"
+		Sym: "Symmetric"
+		P: "Projection" {
+			Idem: "Idempotent"
+		}
 	}
-	"..."
-}
-SA -> SA: "Riesz Representation" { class: adjoint }
-SA.WBC -> Herm.WB
 
-Herm: "Hermitian" {
-	Sym: "Symmetric"
-	WB: "Well Behaved" {
+	DDSymP.DD -- SA.DDSym.DD { class: hide }
+	DDSymP.Sym -- SA.DDSym.Sym { class: hide }
+	DDSymP -> SA: "Closed Linear Extension" { class: generate }
+
+	SA: "Self-Adjoint" {
+		DDSym: "" {
+			DD: "Densely Defined"
+			Sym: "Symmetric"
+		}
+
+		DDSym.Sym -- Herm.Sym { class: hide }
+		DDSym.DD -- Herm.WB.DD { class: hide }
+		DDSym -> Herm: "Linear Extension" { class: generate }
+
+		Herm: "Hermition" {
+			Sym: "Symmetric"
+			WB: "Well-Behaved" {
+				Lin: "Linear"
+				DD: "Densely Defined"
+				Closable: "Closable"
+
+				Lin -> Lin: "Closure" { class: generat }
+			}
+		}
+
+		Herm.WB.Lin -- WBC.Riesz.Lin { class: hide }
+		Herm.WB.DD -- WBC.DD { class: hide }
+		Herm.WB.DD -> WBC.Riesz: "Riesz R." { class: adjoint }
+		Herm.WB -> WBC: "Riesz R." { class: adjoint }
+		Herm.WB.Closable -> WBC.Riesz.Closed: "Closure" { class: generate }
+		Herm.WB.Closable <- WBC.Riesz.Closed: "Implies"
+
+		WBC: "Well-Behaved (Closed)" {
+			Riesz: "" {
+				Lin: "Linear"
+				Closed: "Closed"
+			}
+			DD: "Densely Defined"
+		}
+
+		"..."
+	}
+
+	SA -> SA: "Riesz R." { class: adjoint }
+
+	LinDE: "" {
 		Lin: "Linear"
-		DD: "Densely Defined" {
-			DE: "Defined Everywhere"
-		}
-		Closable: "Closable" {
-			Closed: "Closed"
-		}
-		Closable -> Closable.Closed: "Closure" { class: generate }
+		DE: "Defined Everywhere"
 	}
-	WB -> WB: "Riesz Representation" { class: adjoint }
+	SA.WBC.DD <- LinDE.DE: "implies"
+	Sa.WBC.Riesz.Lin -- LinDE.Lin { class: hide }
 }
-Herm -> Herm.WB: "Riesz Representation" { class: adjoint }
 
-SymDD: "" {
-	Sym: "Symmetric"
-	DD: "Densely Defined"
-}
-SymDD -> Herm: "Riesz Representation" { class: adjoint }
-
-Herm.WB.Lin -> LCB
-LCB: "" {
+OP.SA.WBC.Riesz.Lin -> LCB: "Implies"
+LCB: "Equivalence of ..." {
 	class: theorem
+	grid-columns: 3
 	Lip: "Lipshitz Continuous"
 	Cont: "Continuous"
 	B: "Bounded"
 	Lip <-> Cont <-> B
 }
 
-LinDE { class: and }
-Herm.WB.Lin -- LinDE
-Herm.WB.DD.DE -- LinDE
-LinDE -> CGT
+OP.LinDE -> CGT
 CGT: "Closed Graph Theorem" {
 	class: theorem
-	Closed: "Closed"
+	grid-columns: 2
 	B: "Bounded"
+	Closed: "Closed"
 	Closed <-> B
 }
+CGT.B -> LCB.B
