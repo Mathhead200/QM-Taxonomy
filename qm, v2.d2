@@ -42,69 +42,74 @@ classes {
 }
 
 OP: "Orthogonal Projection" {
-	DDSymP: "" {
-		B: "Bounded"
-		DD: "Densely Defined"
-		Sym: "Symmetric"
+	HermP: "Hermition Projection" {
+		Herm: "Hermition" {
+			DD: "Densely Defined"
+			Ca: "Closable"
+			Sym: "Symmetric"
+		}
+
 		P: "Projection" {
 			Idem: "Idempotent"
 		}
 	}
 
-	DDSymP.DD -- SA.DDSym.DD { class: hide }
-	DDSymP.Sym -- SA.DDSym.Sym { class: hide }
-	DDSymP -> SA: "Closed Linear Extension" { class: generate }
-
 	SA: "Self-Adjoint" {
-		DDSym: "" {
-			DD: "Densely Defined"
-			Sym: "Symmetric"
-		}
+		ESA: "Essentially Self-Adjoint"
 
-		DDSym.Sym -- Herm.Sym { class: hide }
-		DDSym.DD -- Herm.WB.DD { class: hide }
-		DDSym -> Herm: "Linear Extension" { class: generate }
+		LinCHerm: "(Linear, Closed) Hermition" {
+			LinHerm: "(Linear) Hermition" {
+				Herm: "Hermition" {
+					DD: "Densely Defined"
+					Ca: "Closable"
+					Sym: "Symmetric"
+				}
 
-		Herm: "Hermition" {
-			Sym: "Symmetric"
-			WB: "Well-Behaved" {
-				Lin: "Linear"
+				WB: "Well-Behaved" {
+					Lin: "Linear"
+					DD: "Densely Defined"
+					Ca: "Closable"
+				}
+
+				Herm.DD -- WB.DD { class: hide }
+				Herm.Ca -- WB.Ca { class: hide }
+			}
+
+			WBC: "Well-Behaved (Closed)" {
+				_1: "" {
+					Lin: "Linear"
+					C: "Closed"
+				}
 				DD: "Densely Defined"
-				Closable: "Closable"
-
-				Lin -> Lin: "Closure" { class: generat }
 			}
-		}
 
-		Herm.WB.Lin -- WBC.Riesz.Lin { class: hide }
-		Herm.WB.DD -- WBC.DD { class: hide }
-		Herm.WB.DD -> WBC.Riesz: "Riesz R." { class: adjoint }
-		Herm.WB -> WBC: "Riesz R." { class: adjoint }
-		Herm.WB.Closable -> WBC.Riesz.Closed: "Closure" { class: generate }
-		Herm.WB.Closable <- WBC.Riesz.Closed: "Implies"
+			LinHerm.Herm -> LinHerm: "Linear Extension" { class: generate }
 
-		WBC: "Well-Behaved (Closed)" {
-			Riesz: "" {
-				Lin: "Linear"
-				Closed: "Closed"
-			}
-			DD: "Densely Defined"
+			LinHerm.WB.Lin -> WBC._1.Lin: "Closure" { class: generate }
+			LinHerm.WB.DD -> WBC.DD: "Closure" { class: generate }
+			LinHerm.WB.Ca -> WBC._1.C: "Closure" { class: generate }
+
+			LinHerm.WB.Ca <- WBC._1.C: "Implies"
+
+			LinHerm.WB -> WBC: "Riesz R." { class: adjoint }
+			LinHerm.WB.DD -> WBC._1: "Riesz R." { class: adjoint }
 		}
 
 		"..."
+
+		LinCHerm.LinHerm -> LinCHerm: "Riesz R." { class: adjoint }
+		LinCHerm.LinHerm -> LinCHerm: "Closure" { class: generate }
 	}
+
+	HermP.Herm -- SA.LinCHerm.LinHerm.Herm: { class: hide }
 
 	SA -> SA: "Riesz R." { class: adjoint }
 
-	LinDE: "" {
-		Lin: "Linear"
-		DE: "Defined Everywhere"
-	}
-	SA.WBC.DD <- LinDE.DE: "implies"
-	Sa.WBC.Riesz.Lin -- LinDE.Lin { class: hide }
+	SA.ESA -> SA: "Closure" { class: generate }
 }
 
-OP.SA.WBC.Riesz.Lin -> LCB: "Implies"
+OP.HermP -> OP: "Linear Closure" { class: generate }
+
 LCB: "Equivalence of ..." {
 	class: theorem
 	grid-columns: 3
@@ -114,7 +119,6 @@ LCB: "Equivalence of ..." {
 	Lip <-> Cont <-> B
 }
 
-OP.LinDE -> CGT
 CGT: "Closed Graph Theorem" {
 	class: theorem
 	grid-columns: 2
@@ -122,4 +126,5 @@ CGT: "Closed Graph Theorem" {
 	Closed: "Closed"
 	Closed <-> B
 }
+
 CGT.B -> LCB.B
