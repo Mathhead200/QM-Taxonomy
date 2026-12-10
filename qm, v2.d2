@@ -76,3 +76,34 @@ OP: "Orthogonal Projection" {
 	}
 	SA.Herm.WB.Lin -> EquivLCB : "Implies"
 }
+
+
+U: "Unitary" {
+	DEIso: "" {
+		Iso: "Isometric" {
+			_1: "⟨Vψ|Vφ⟩ = ⟨ψ|φ⟩"
+
+			Lin: "Linear"
+			Closed: "Closed"
+			EquivLCB: "Equivalance of ..." {
+				class: theorem
+				# grid-columns: 3
+				B: "Bounded"
+				Cont: "Continuous"
+				Lip: "Lipshitz Continuous"
+				B <-> Cont <-> Lip
+			}
+			Lin -> EquivLCB: "Implies"
+
+			_1 -> Lin: "Extension" { class: generate }
+			_1 -> Closed: "Closure" { class: generate }
+			_1 -> EquivLCB.B: "Implies"
+		}
+
+		DD: "Densely Defined"
+		DE: "Defined Everwhere"
+		DD <-> DE: "Implies"
+	}
+
+	"Surjective"
+}
