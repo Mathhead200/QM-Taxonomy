@@ -82,9 +82,10 @@ U: "Unitary" {
 	DEIso: "" {
 		Iso: "Isometric" {
 			_1: "⟨Vψ|Vφ⟩ = ⟨ψ|φ⟩"
-
 			Lin: "Linear"
 			Closed: "Closed"
+			In: "Injective"
+
 			EquivLCB: "Equivalance of ..." {
 				class: theorem
 				# grid-columns: 3
@@ -93,11 +94,12 @@ U: "Unitary" {
 				Lip: "Lipshitz Continuous"
 				B <-> Cont <-> Lip
 			}
-			Lin -> EquivLCB: "Implies"
 
 			_1 -> Lin: "Extension" { class: generate }
 			_1 -> Closed: "Closure" { class: generate }
+			_1 -> In: "Implies"
 			_1 -> EquivLCB.B: "Implies"
+			Lin -> EquivLCB: "Implies"
 		}
 
 		DD: "Densely Defined"
@@ -105,5 +107,7 @@ U: "Unitary" {
 		DD <-> DE: "Implies"
 	}
 
-	"Surjective"
+	Sur: "Surjective"
 }
+
+U -> U: "Riesz R." { class: adjoint }
